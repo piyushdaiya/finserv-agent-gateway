@@ -2,7 +2,7 @@
 # Install the exact P1B/P1C-qualified CLI toolchain into runner-temporary storage.
 # No floating versions. No GitHub Actions are used for tool installation.
 
-GO_VERSION="go1.26.7"
+GO_VERSION="go1.26.12"
 STATICCHECK_VERSION="2026.1"
 STATICCHECK_MODULE_VERSION="v0.7.0"
 GOVULNCHECK_VERSION="v1.7.0"
@@ -11,8 +11,8 @@ GITLEAKS_VERSION="v8.30.1"
 SYFT_VERSION="v1.51.0"
 KIN_OPENAPI_VERSION="v0.147.0"
 
-GO_ARCHIVE="go1.26.7.linux-amd64.tar.gz"
-GO_ARCHIVE_SHA256="ffb5f8de10c62550dfddab66b36b57030721e0a44a3218e9e1181d7b59f121ca"
+GO_ARCHIVE="go1.26.12.linux-amd64.tar.gz"
+GO_ARCHIVE_SHA256="625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f"
 GITLEAKS_ARCHIVE="gitleaks_8.30.1_linux_x64.tar.gz"
 GITLEAKS_ARCHIVE_SHA256="551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
 SYFT_ARCHIVE="syft_1.51.0_linux_amd64.tar.gz"

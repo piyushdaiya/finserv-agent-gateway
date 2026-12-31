@@ -38,7 +38,7 @@ RC=$?
 [ "$RC" -eq 0 ] || fail "SOURCE_BOOTSTRAP_BINDING_FAILED"
 
 # Exact qualified tool versions remain mandatory even in pre-code mode.
-[ "$(go version | awk '{print $3}')" = "go1.26.7" ] || fail "GO_VERSION_MISMATCH"
+[ "$(go version | awk '{print $3}')" = "go1.26.12" ] || fail "GO_VERSION_MISMATCH"
 staticcheck -version 2>&1 | grep -F "2026.1" >/dev/null 2>&1 || fail "STATICCHECK_VERSION_MISMATCH"
 verify_go_module_binding() {
   BINARY="$1"
@@ -554,6 +554,10 @@ run_required_fuzz "internal/replay" "FuzzEvidenceReplayParse"
 run_required_fuzz "internal/model" "FuzzIdentifierValidation"
 run_required_fuzz "internal/approval" "FuzzApprovalStateMachine"
 
+# R1 kernel is the actual current owning package; future package gates remain.
+for target in FuzzStrictDecode FuzzPolicyLoad FuzzR11EvidenceParser FuzzR12Evidence FuzzR13History; do
+  run_required_fuzz "internal/kernel" "$target"
+done
 echo "FUZZ_TARGET_EXISTENCE_GATE=PASS"
 echo "FUZZ_FALSE_PASS_PATH_COUNT=0"
 
@@ -567,14 +571,18 @@ python3 - "$GOVULN_JSON" <<'PY'
 import json, pathlib, sys
 p = pathlib.Path(sys.argv[1])
 findings = 0
-for raw in p.read_text(errors="replace").splitlines():
-    if not raw.strip():
-        continue
-    obj = json.loads(raw)
-    if "finding" in obj:
-        findings += 1
+config = 0
+decoder = json.JSONDecoder()
+raw = p.read_text().strip()
+while raw:
+    obj, end = decoder.raw_decode(raw)
+    raw = raw[end:].lstrip()
+    if not isinstance(obj, dict):
+        raise SystemExit(7)
+    findings += "finding" in obj
+    config += "config" in obj
 print("GOVULNCHECK_STRUCTURED_FINDING_COUNT=%d" % findings)
-raise SystemExit(0 if findings == 0 else 7)
+raise SystemExit(0 if config and findings == 0 else 7)
 PY
 PARSE_RC=$?
 [ "$GOVULN_RC" -eq 0 ] || fail "GOVULNCHECK_EXIT_NONZERO"
@@ -590,7 +598,9 @@ GOSEC_RC=$?
 python3 - "$GOSEC_JSON" <<'PY'
 import json, pathlib, sys
 obj=json.loads(pathlib.Path(sys.argv[1]).read_text())
-issues=obj.get("Issues", [])
+issues=obj.get("Issues")
+if not isinstance(issues,list) or obj.get("Golang errors"):
+    raise SystemExit(7)
 print("GOSEC_ISSUE_COUNT=%d" % len(issues))
 raise SystemExit(0 if len(issues)==0 else 7)
 PY

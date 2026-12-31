@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Optional pinned developer security checks; no release waiver or provenance claim."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+PINS={"staticcheck":("honnef.co/go/tools","v0.7.0"),"govulncheck":("golang.org/x/vuln","v1.7.0"),"gosec":("github.com/securego/gosec/v2","v2.28.0")}
+
+def main():
+    os.umask(0o077)
+    p=argparse.ArgumentParser();p.add_argument('--repo',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();repo=a.repo.resolve();out=a.output.resolve()
+    if out.is_relative_to(repo) or out.exists():p.error('new evidence directory outside candidate required')
+    out.mkdir(parents=True,mode=0o700);env=dict(os.environ,GOTOOLCHAIN='local',GOENV='off',GOWORK='off',GOFLAGS='-mod=readonly');env.pop('FINSERV_R11_TEST_DSN',None);env.pop('GOROOT',None)
+    results={};
+    def run(name,cmd):
+        try:
+            v=subprocess.run(cmd,cwd=repo,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=600)
+            (out/(name+'.log')).write_bytes(v.stdout);(out/(name+'.stderr')).write_bytes(v.stderr)
+            return v.returncode,v.stdout
+        except (OSError,subprocess.TimeoutExpired):return 99,b''
+    rc,v=run('go-version',['go','version']);exact=rc==0 and len(v.split())>=3 and v.split()[2]==b'go1.26.7'
+    if not exact:results['toolchain']='HOLD'
+    for tool,(module,version) in PINS.items():
+        path=shutil.which(tool)
+        if not exact or not path:results[tool]='HOLD_TOOL_MISSING';continue
+        rc,v=run(tool+'-version',['go','version','-m',path]);binding=any(row.split()[:3]==[b'mod',module.encode(),version.encode()] for row in v.splitlines())
+        if rc or not binding:results[tool]='HOLD_TOOL_IDENTITY';continue
+        cmd={'staticcheck':[tool,'./...'],'govulncheck':[tool,'-json','./...'],'gosec':[tool,'-fmt=json','./...']}[tool]
+        rc,v=run(tool,cmd);clean=False
+        if rc==0:
+            if tool=='staticcheck':clean=not v.strip() and not (out/(tool+'.stderr')).read_bytes().strip()
+            elif tool=='gosec':
+                try:clean=json.loads(v).get('Issues')==[]
+                except ValueError:pass
+            else:
+                # govulncheck emits a stream of JSON objects, not a single array.
+                try:
+                    dec=json.JSONDecoder();s=v.decode().strip();seen_config=False;finding=False
+                    while s:
+                        x,n=dec.raw_decode(s);s=s[n:].lstrip();seen_config |= 'config' in x;finding |= 'finding' in x
+                    clean=seen_config and not finding
+                except (ValueError,UnicodeError):pass
+        results[tool]='PASS_LOCAL_SCAN' if clean else 'HOLD_FINDINGS_OR_SCAN_ERROR'
+    for tool,version in [('gitleaks','8.30.1'),('syft','1.51.0')]:
+        if not shutil.which(tool):results[tool]='HOLD_TOOL_MISSING';continue
+        rc,v=run(tool+'-version',[tool,'version']);
+        if rc or version.encode() not in v:results[tool]='HOLD_TOOL_IDENTITY';continue
+        if tool=='gitleaks':
+            rc,_=run(tool,[tool,'dir','--no-banner','--redact','--report-format','json','--report-path',str(out/'gitleaks.json'),'.'])
+            results[tool]='PASS_LOCAL_SCAN' if rc==0 else 'HOLD_FINDINGS_OR_SCAN_ERROR'
+        else:
+            rc,v=run(tool,[tool,'dir:.','-o','spdx-json'])
+            try:valid=rc==0 and json.loads(v).get('spdxVersion')=='SPDX-2.3'
+            except ValueError:valid=False
+            if valid:(out/'sbom.spdx.json').write_bytes(v);results['sbom_sha256']=hashlib.sha256(v).hexdigest()
+            results[tool]='PASS_LOCAL_SBOM' if valid else 'HOLD_SBOM'
+    results['release']='HOLD_HOSTED_CI_REVIEW_ACCEPTANCE_PROVENANCE'
+    (out/'security.json').write_text(json.dumps(results,indent=2)+'\n');print(json.dumps(results,indent=2));return 2 if any(str(v).startswith('HOLD') for k,v in results.items() if k!='release') else 0
+if __name__=='__main__':sys.exit(main())
