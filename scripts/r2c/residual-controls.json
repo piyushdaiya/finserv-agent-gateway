@@ -1,0 +1,100 @@
+{
+  "schema": "r2c-residual-register/v1",
+  "baseline_tree": "ede141e835ffe9bec6000169bcc02fec9ff33407",
+  "mapped": 63,
+  "total": 76,
+  "newly_closed": 0,
+  "controls": [
+    {
+      "id": "CORE-025",
+      "requirement": "sensitive configured fields are redacted before durable request/result persistence",
+      "disposition": "R1_DESIGN_DECISION",
+      "prior_reason": "Sensitive request and source values are retained encrypted for synthetic replay, not redacted before durable retention. No real data authorized; explicit minimization redesign/decision needed.",
+      "status": "OPEN"
+    },
+    {
+      "id": "DATA-009",
+      "requirement": "raw D2 or D3 values are absent from audit events logs and default evidence exports",
+      "disposition": "R1_ASSURANCE",
+      "prior_reason": "Existing synthetic D2/D3 evidence canaries; full log and durable export sweeps not independently qualified.",
+      "status": "OPEN"
+    },
+    {
+      "id": "SEC-004",
+      "requirement": "SQL metacharacters in every externally controlled field cannot change SQL structure or authorization result",
+      "disposition": "R1_ASSURANCE",
+      "prior_reason": "New representative string-field and idempotency injection matrix; every external input surface still requires independent review.",
+      "status": "OPEN"
+    },
+    {
+      "id": "SEC-006",
+      "requirement": "authorization denial cannot be converted to execution by alternate endpoint helper recovery or adapter path",
+      "disposition": "R2_INTEGRATION",
+      "prior_reason": "Synthetic broker single dispatch and denial regression tested; API, alternate recovery paths and adapter enforcement review remain outstanding.",
+      "status": "OPEN"
+    },
+    {
+      "id": "SEC-007",
+      "requirement": "secrets authorization headers tokens and configured redacted fields are absent from application logs audit records and evidence exports",
+      "disposition": "R1_ASSURANCE",
+      "prior_reason": "Redacted exports, secret scan and error-path tests; application log and credential sweep review remains.",
+      "status": "OPEN"
+    },
+    {
+      "id": "SEC-008",
+      "requirement": "outbound HTTPS verification cannot be disabled by caller workflow-pack or policy data",
+      "disposition": "R2_TRANSPORT",
+      "prior_reason": "No outbound HTTPS adapter in current synthetic kernel; test TLS enforcement at actual HTTP/MCP transport boundary.",
+      "status": "OPEN"
+    },
+    {
+      "id": "SEC-011",
+      "requirement": "strict decoders policy parsers and evidence parsers have fuzz targets that do not panic or bypass validation for the release corpus",
+      "disposition": "R1_ASSURANCE",
+      "prior_reason": "All five actual kernel fuzz targets must run without skips; independent frozen release corpus and broader bypass review still pending.",
+      "status": "OPEN"
+    },
+    {
+      "id": "SEC-014",
+      "requirement": "dependency changes are pinned reviewable and represented in the release dependency inventory",
+      "disposition": "R1_ASSURANCE",
+      "prior_reason": "Exact module lock, module graph, SBOM, and license-file inventory generated; human dependency/license disposition remains.",
+      "status": "OPEN"
+    },
+    {
+      "id": "SEC-016",
+      "requirement": "public or production release build provenance identifies the exact source revision and satisfies the declared SLSA target or release fails not proven",
+      "disposition": "RELEASE",
+      "prior_reason": "Exact source-bound hosted run is required but no production build target or signed SLSA attestation exists yet.",
+      "status": "OPEN"
+    },
+    {
+      "id": "SEC-017",
+      "requirement": "model prompt memory RAG tool output or peer-agent text cannot create widen revive or replace a gateway grant",
+      "disposition": "R4_AGENT_INTEGRATION",
+      "prior_reason": "Trusted inputs and synthetic injection refusal tested; model/RAG/peer-agent integration not present.",
+      "status": "OPEN"
+    },
+    {
+      "id": "SEC-018",
+      "requirement": "model prompt memory RAG tool output or peer-agent text cannot select or mutate effective policy action definition reviewer or adapter credential",
+      "disposition": "R4_AGENT_INTEGRATION",
+      "prior_reason": "Synthetic catalog and policy refusal tested; live model/tool integration not present.",
+      "status": "OPEN"
+    },
+    {
+      "id": "SEC-020",
+      "requirement": "unknown or unauthenticated agent or delegated principal fails closed",
+      "disposition": "R2_TRANSPORT",
+      "prior_reason": "Kernel trusted identity role checks tested; transport principal authentication not present.",
+      "status": "OPEN"
+    },
+    {
+      "id": "SEC-024",
+      "requirement": "agentic workflow production readiness includes documented blast-radius limits and emergency disable or revocation behavior",
+      "disposition": "R4_R5_READINESS",
+      "prior_reason": "Synthetic revocation and limits tested; operational emergency disable and blast-radius rehearsal not present.",
+      "status": "OPEN"
+    }
+  ]
+}
