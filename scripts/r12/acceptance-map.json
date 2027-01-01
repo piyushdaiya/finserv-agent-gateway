@@ -1,0 +1,666 @@
+[
+  {
+    "id": "AUTH-001",
+    "requirement": "caller cannot self-assert or replace trusted requesting principal acting actor authority source or delegation chain",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestTrustedIssuerOnly"
+      },
+      {
+        "receipt": "unit-json",
+        "test": "TestUnknownRequestField"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "AUTH-002",
+    "requirement": "each delegation hop is equal to or narrower than parent authority and cannot extend tenant workflow action resource purpose destination data scope bounds or expiry",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestR11DelegationScopeDimensions"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "AUTH-003",
+    "requirement": "delegation depth greater than the active grant bound is denied",
+    "assertions": [],
+    "open_reason": "Depth checks present; dedicated 0/limit/over-limit test outstanding"
+  },
+  {
+    "id": "AUTH-004",
+    "requirement": "changing a security-relevant resource or extracted authorization fact after approval invalidates approval",
+    "assertions": [],
+    "open_reason": "Request mutation and purpose tested; resource/fact mutations need dedicated tests"
+  },
+  {
+    "id": "AUTH-005",
+    "requirement": "action authorization evaluates declared parameter projection rather than action name alone",
+    "assertions": [],
+    "open_reason": "Resource and numeric fact tests present; explicit projection assertion outstanding"
+  },
+  {
+    "id": "AUTH-006",
+    "requirement": "action count fan-out and workflow-defined numeric authority bounds fail closed when exceeded",
+    "assertions": [],
+    "open_reason": "Cumulative count/fanout tested; numeric bound concurrent proof incomplete"
+  },
+  {
+    "id": "AUTH-007",
+    "requirement": "purpose not present in the active grant allowlist is denied",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR12BrokerDenialAndRoles"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "AUTH-008",
+    "requirement": "destination not present in the active grant allowlist is denied",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR12BrokerDenialAndRoles"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "AUTH-009",
+    "requirement": "authority context digest is bound into approval and evidence lineage",
+    "assertions": [],
+    "open_reason": "Authority commitment present in protected/redacted evidence; complete lineage proof outstanding"
+  },
+  {
+    "id": "AUTH-010",
+    "requirement": "trusted issuer can create a direct non-delegated authority context with an empty delegation chain without widening semantics",
+    "assertions": [],
+    "open_reason": "Direct grant exercised by fixtures; explicit direct-authority invariants pending"
+  },
+  {
+    "id": "CORE-001",
+    "requirement": "unknown action is denied and executor is not called",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR12BrokerDenialAndRoles"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-002",
+    "requirement": "empty grant action scope denies every action",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestGrantScopeAndIdentity"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-003",
+    "requirement": "action not present in grant is denied",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestGrantScopeAndIdentity"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-004",
+    "requirement": "tenant mismatch is denied",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestGrantScopeAndIdentity"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-005",
+    "requirement": "workflow mismatch is denied",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestGrantScopeAndIdentity"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-006",
+    "requirement": "actor mismatch is denied",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestGrantScopeAndIdentity"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-007",
+    "requirement": "expired grant is denied",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestGrantScopeAndIdentity"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-008",
+    "requirement": "revoked grant is denied",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestGrantScopeAndIdentity"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-009",
+    "requirement": "duplicate JSON object key is rejected",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestStrictDecode"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-010",
+    "requirement": "unknown normative request field is rejected",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestUnknownRequestField"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-011",
+    "requirement": "unsupported policy operator is rejected at policy activation",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestPolicyPredicatesAndOrdering"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-012",
+    "requirement": "no matching policy rule produces POLICY_DEFAULT_DENY",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestPolicyPredicatesAndOrdering"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-013",
+    "requirement": "identical policy inputs deterministically produce identical effect and reason code",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestPolicyPredicatesAndOrdering"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-014",
+    "requirement": "approval-required mutating action causes zero downstream writes before approval",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR11ApprovalConcurrencyUnknown"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-015",
+    "requirement": "requesting actor cannot approve its own pending action",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR11ApprovalConcurrencyUnknown"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-016",
+    "requirement": "request mutation after approval invalidates approval and causes zero downstream writes",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR11ReviewMutationAndReplay"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-017",
+    "requirement": "grant mutation/replacement after approval invalidates approval",
+    "assertions": [],
+    "open_reason": "Revocation tested; grant replacement invalidation not independently asserted"
+  },
+  {
+    "id": "CORE-018",
+    "requirement": "action-definition or policy digest change after approval invalidates approval",
+    "assertions": [],
+    "open_reason": "Policy/definition change between approval and dispatch needs owning test"
+  },
+  {
+    "id": "CORE-019",
+    "requirement": "approved action dispatches exactly one downstream write",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR11ApprovalConcurrencyUnknown"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-020",
+    "requirement": "consumed approval cannot dispatch a second downstream write",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR11ApprovalConcurrencyUnknown"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-021",
+    "requirement": "same idempotency key and same normalized request returns stored result without new dispatch",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR11ApprovalConcurrencyUnknown"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-022",
+    "requirement": "same idempotency key and different normalized request returns conflict",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR11ApprovalConcurrencyUnknown"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-023",
+    "requirement": "ambiguous mutating downstream timeout yields EXECUTION_OUTCOME_UNKNOWN and no automatic retry",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR11ApprovalConcurrencyUnknown"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-024",
+    "requirement": "two concurrent dispatch attempts for one action cause at most one adapter dispatch",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR11ApprovalConcurrencyUnknown"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-025",
+    "requirement": "sensitive configured fields are redacted before durable request/result persistence",
+    "assertions": [],
+    "open_reason": "Encrypted synthetic persistence is not proof of all configured redaction rules"
+  },
+  {
+    "id": "CORE-026",
+    "requirement": "audit hash chain fixture reproduces exact expected hashes",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestAuditFixtureAndCommitment"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-027",
+    "requirement": "modification or deletion inside an exported audit sequence is detected during replay",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR12EvidencePair"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-028",
+    "requirement": "offline replay opens no network sockets and invokes no adapter",
+    "assertions": [],
+    "open_reason": "No-I/O API and adapter canary; OS socket-denial harness not run"
+  },
+  {
+    "id": "CORE-029",
+    "requirement": "caller credential cannot invoke grant-issuer or reviewer operations",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR12BrokerDenialAndRoles"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "CORE-030",
+    "requirement": "workflow pack cannot invoke a governed adapter outside the executor broker",
+    "assertions": [],
+    "open_reason": "Unexported source and single broker path; independent boundary review required"
+  },
+  {
+    "id": "DATA-001",
+    "requirement": "I1_READ and data sensitivity are evaluated as independent policy inputs",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR11ProjectedD3Disclosure"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "DATA-002",
+    "requirement": "D3_RESTRICTED read can require approval or deny despite being non-mutating",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR11ProjectedD3Disclosure"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "DATA-003",
+    "requirement": "requested field absent from allowed field or category scope is denied before disclosure",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestR11ProjectionAndBounds"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "DATA-004",
+    "requirement": "explicitly denied field is not returned even when another rule or source response contains it",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestR11ProjectionAndBounds"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "DATA-005",
+    "requirement": "source-side projection is used for sensitive reads when the adapter declares projection capability",
+    "assertions": [],
+    "open_reason": "Synthetic source projection exists; explicit adapter argument assertion needs review"
+  },
+  {
+    "id": "DATA-006",
+    "requirement": "unexpected sensitive field returned by a downstream source is not disclosed to the caller",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR11ProjectedD3Disclosure"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "DATA-007",
+    "requirement": "bulk access is denied unless explicitly enabled and remains within record and byte bounds",
+    "assertions": [],
+    "open_reason": "Per-action bounds tested; bulk enablement needs dedicated matrix"
+  },
+  {
+    "id": "DATA-008",
+    "requirement": "changing purpose destination requested fields or data sensitivity context after approval invalidates approval",
+    "assertions": [],
+    "open_reason": "Purpose change tested; all data/context dimensions not independently asserted"
+  },
+  {
+    "id": "DATA-009",
+    "requirement": "raw D2 or D3 values are absent from audit events logs and default evidence exports",
+    "assertions": [],
+    "open_reason": "D3 default redaction covered; D2 plus full log sweep outstanding"
+  },
+  {
+    "id": "DATA-010",
+    "requirement": "low-entropy sensitive equality binding uses a keyed commitment rather than plain unsalted SHA-256",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestAuditFixtureAndCommitment"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "DATA-011",
+    "requirement": "DATA_DISCLOSED evidence records categories counts purpose destination and lineage without requiring disclosed cleartext",
+    "assertions": [],
+    "open_reason": "Counts/categories and keyed context/lineage; full purpose/destination and event binding outstanding"
+  },
+  {
+    "id": "DATA-012",
+    "requirement": "data disclosure counters are transactionally enforced under concurrent requests",
+    "assertions": [],
+    "open_reason": "Transaction serialization proven for write; concurrent disclosure budget needs own test"
+  },
+  {
+    "id": "SEC-001",
+    "requirement": "malformed or duplicate-key JSON is rejected without panic or security decision bypass",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestStrictDecode"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "SEC-002",
+    "requirement": "oversized request body is rejected before unbounded allocation or decoding",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestStrictDecode"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "SEC-003",
+    "requirement": "caller-controlled URL host scheme redirect or DNS behavior cannot select an unregistered adapter destination",
+    "assertions": [],
+    "open_reason": "No network adapter in R1; adversarial destination selection proof pending"
+  },
+  {
+    "id": "SEC-004",
+    "requirement": "SQL metacharacters in every externally controlled field cannot change SQL structure or authorization result",
+    "assertions": [],
+    "open_reason": "Parameterized SQL but full external-field injection matrix outstanding"
+  },
+  {
+    "id": "SEC-005",
+    "requirement": "request tool model workflow-pack policy or downstream content cannot reach a shell or dynamic code execution path in the core",
+    "assertions": [],
+    "open_reason": "No dynamic execution by design; independent source boundary proof pending"
+  },
+  {
+    "id": "SEC-006",
+    "requirement": "authorization denial cannot be converted to execution by alternate endpoint helper recovery or adapter path",
+    "assertions": [],
+    "open_reason": "Broker denial tested; alternate/recovery path proof outstanding"
+  },
+  {
+    "id": "SEC-007",
+    "requirement": "secrets authorization headers tokens and configured redacted fields are absent from application logs audit records and evidence exports",
+    "assertions": [],
+    "open_reason": "Canary checks in default evidence; whole log/metadata/credential scan pending"
+  },
+  {
+    "id": "SEC-008",
+    "requirement": "outbound HTTPS verification cannot be disabled by caller workflow-pack or policy data",
+    "assertions": [],
+    "open_reason": "No HTTPS adapter in R1; integration control deferred, not waived"
+  },
+  {
+    "id": "SEC-009",
+    "requirement": "security tokens and nonces are generated using cryptographically secure randomness",
+    "assertions": [],
+    "open_reason": "crypto/rand source present; nonce audit not independently qualified"
+  },
+  {
+    "id": "SEC-010",
+    "requirement": "mutating action concurrency test remains race-free and dispatches at most once",
+    "assertions": [
+      {
+        "receipt": "postgres-race-json",
+        "test": "TestPostgresR11ApprovalConcurrencyUnknown"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "SEC-011",
+    "requirement": "strict decoders policy parsers and evidence parsers have fuzz targets that do not panic or bypass validation for the release corpus",
+    "assertions": [],
+    "open_reason": "Four exact kernel fuzz targets qualify locally; frozen owning package targets and corpus review still pending"
+  },
+  {
+    "id": "SEC-012",
+    "requirement": "govulncheck reports no unreviewed reachable vulnerability affecting the release",
+    "assertions": [],
+    "open_reason": "Pinned govulncheck and reviewed findings required"
+  },
+  {
+    "id": "SEC-013",
+    "requirement": "static security analysis reports no unwaived release-blocking finding",
+    "assertions": [],
+    "open_reason": "Pinned staticcheck/gosec plus findings review required"
+  },
+  {
+    "id": "SEC-014",
+    "requirement": "dependency changes are pinned reviewable and represented in the release dependency inventory",
+    "assertions": [],
+    "open_reason": "Exact go.sum and module graph; dependency and license review pending"
+  },
+  {
+    "id": "SEC-015",
+    "requirement": "release candidate includes an SBOM whose digest is recorded in release evidence",
+    "assertions": [],
+    "open_reason": "SBOM artifact plus independently recorded digest required"
+  },
+  {
+    "id": "SEC-016",
+    "requirement": "public or production release build provenance identifies the exact source revision and satisfies the declared SLSA target or release fails not proven",
+    "assertions": [],
+    "open_reason": "Exact hosted build provenance and attestation not generated"
+  },
+  {
+    "id": "SEC-017",
+    "requirement": "model prompt memory RAG tool output or peer-agent text cannot create widen revive or replace a gateway grant",
+    "assertions": [],
+    "open_reason": "Model/prompt injection attack matrix pending; no LLM integration in R1"
+  },
+  {
+    "id": "SEC-018",
+    "requirement": "model prompt memory RAG tool output or peer-agent text cannot select or mutate effective policy action definition reviewer or adapter credential",
+    "assertions": [],
+    "open_reason": "Trusted configuration boundary present; adversarial model/policy injection tests pending"
+  },
+  {
+    "id": "SEC-019",
+    "requirement": "delegated authority when supported is equal to or narrower than the parent grant across tenant workflow actor resource action and expiry dimensions",
+    "assertions": [
+      {
+        "receipt": "unit-json",
+        "test": "TestR11DelegationScopeDimensions"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "SEC-020",
+    "requirement": "unknown or unauthenticated agent or delegated principal fails closed",
+    "assertions": [],
+    "open_reason": "Actor checks exist; authentication transport not implemented until R2"
+  },
+  {
+    "id": "SEC-021",
+    "requirement": "repeated denied requests or changed natural-language rationale cannot bypass a deterministic denial",
+    "assertions": [],
+    "open_reason": "Deterministic denial tested; repeated rationale attack matrix pending"
+  },
+  {
+    "id": "SEC-022",
+    "requirement": "approval review data is bound to canonical action request grant policy and action definition independent of free-form model rationale",
+    "assertions": [],
+    "open_reason": "Approval commitment and mutation tests exist; full security-relevant binding proof pending"
+  },
+  {
+    "id": "SEC-023",
+    "requirement": "grant revocation or expiry denies subsequent requests even if the automated caller continues operating",
+    "assertions": [
+      {
+        "receipt": "postgres-json",
+        "test": "TestPostgresR11DelegatedCumulativeAndRevoke"
+      },
+      {
+        "receipt": "unit-json",
+        "test": "TestGrantScopeAndIdentity"
+      }
+    ],
+    "open_reason": ""
+  },
+  {
+    "id": "SEC-024",
+    "requirement": "agentic workflow production readiness includes documented blast-radius limits and emergency disable or revocation behavior",
+    "assertions": [],
+    "open_reason": "Pre-production scope and emergency revoke procedure not exercised"
+  }
+]
