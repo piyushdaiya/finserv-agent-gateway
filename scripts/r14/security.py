@@ -19,7 +19,7 @@ def main():
     def git(*args):return subprocess.check_output(['git',*args],cwd=repo,text=True).strip()
     if git('diff','--name-only') or git('ls-files','--others','--exclude-standard'):p.error('candidate has unstaged/untracked files')
     tree=git('write-tree');results={'schema':'r14-security/v1','candidate_tree':tree,'go_mod_sha256':hashlib.sha256((repo/'go.mod').read_bytes()).hexdigest(),'go_sum_sha256':hashlib.sha256((repo/'go.sum').read_bytes()).hexdigest()};
-    if results['go_sum_sha256']!='092c58bca6fe11238869064604a2e88ae692493c62ad3ef5b1f35261d79951e2':p.error('dependency lock mismatch')
+    if results['go_mod_sha256']!='1a4ed29c35fbeda549d96bc4fd46af78186ed63ad004a5ce62bfed6fc873bf26' or results['go_sum_sha256']!='141fbf979cfd7d5f69b611721e6ff517c952f67ad3e6f5f909aedb9a2190252e':p.error('dependency lock mismatch')
     def run(name,cmd):
         try:
             v=subprocess.run(cmd,cwd=repo,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=600)

@@ -51,7 +51,7 @@ def main(root):
         assert s["$schema"] == "https://json-schema.org/draft/2020-12/schema"
         assert s["$id"] not in schemas
         schemas[s["$id"]] = s
-    assert len(schemas) == 15
+    assert len(schemas) == 22
     print("DRAFT_2020_12_SCHEMAS_VALID=" + str(len(schemas)))
     fixtures = 0
     for p in sorted((root / "test/fixtures").glob("*.json")):

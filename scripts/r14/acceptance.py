@@ -40,7 +40,7 @@ def evaluate(repo: Path, evidence: Path, security: Path | None = None):
     if security is not None:
         sr=json.loads((security/'security.json').read_text());tree=(evidence/'candidate-tree.txt').read_text().strip()
         if sr.get('schema')!='r14-security/v1' or sr.get('toolchain')!='PASS_GO_1_26_12' or sr.get('go_mod_sha256')!=sha(repo/'go.mod') or sr.get('candidate_tree')!=tree or sr.get('source_binding')!='PASS':raise ValueError('security receipt source mismatch')
-        if sr.get('go_sum_sha256')!='092c58bca6fe11238869064604a2e88ae692493c62ad3ef5b1f35261d79951e2':raise ValueError('security receipt dependency mismatch')
+        if sr.get('go_sum_sha256')!='141fbf979cfd7d5f69b611721e6ff517c952f67ad3e6f5f909aedb9a2190252e':raise ValueError('security receipt dependency mismatch')
         for name,h in sr.get('artifacts',{}).items():
             if Path(name).name!=name or not (security/name).is_file() or hashlib.sha256((security/name).read_bytes()).hexdigest()!=h:raise ValueError('security artifact hash mismatch')
         if sr.get('gitleaks')=='PASS_LOCAL_SCAN' and 'gitleaks.json' in sr.get('artifacts',{}) and json.loads((security/'gitleaks.json').read_text())==[]:scan['gitleaks']=True

@@ -61,3 +61,11 @@ Normative requests:
 - unknown fields rejected unless a schema explicitly permits extension fields;
 - trailing non-whitespace content rejected;
 - request-size cap enforced before decode.
+
+## R2-B candidate contract amendment
+
+The eight existing routes have explicit success/problem schemas in OpenAPI
+0.2.0-r2b-candidate. Review the merged direction in ADRs 0010–0013 and the
+restricted implementation/evidence limits in implementation/AIC-FCG-R2-B.md.
+The fixed synthetic profile rejects unsupported authority or data scope. No
+public listener, protected raw export, direct execution or delegation endpoint.
