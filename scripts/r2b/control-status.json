@@ -1,0 +1,20 @@
+{
+  "schema_version": "r2b-control-status/v1",
+  "baseline_mapped_cases_reported": 63,
+  "target_mapped_cases": 72,
+  "new_cases_closed_by_author": 0,
+  "status": "HOLD",
+  "targets": {
+    "CORE-025": "OPEN: fixed-profile minimization; full historic replay and all sinks not yet proven",
+    "DATA-009": "OPEN: configured D0 safe facts only; all classifications and backup/restore sinks not qualified",
+    "SEC-004": "OPEN: strict API and bounded adapter tests; full endpoint/abuse matrix pending",
+    "SEC-006": "OPEN: transactional intent path; independent bypass and alternate helper review pending",
+    "SEC-007": "OPEN: SQL row and direct export canaries; WAL, logs, backup and encoded forms require complete receipts",
+    "SEC-008": "OPEN: verified TLS plus configuration negatives; full adversarial CA/expiry/redirect matrix pending",
+    "SEC-011": "OPEN: separate synthetic migration/runtime role guard; complete least-privilege and restore test needed",
+    "SEC-014": "OPEN: local readiness/profile guard; operational isolation and recovery qualification pending",
+    "SEC-020": "OPEN: fixed registry and tenant/role negative tests; dynamic entitlement/alias/lineage revocation assurance pending"
+  },
+  "deferred": ["SEC-016","SEC-017","SEC-018","SEC-024"],
+  "release": "HOLD"
+}

@@ -8,7 +8,8 @@ umask 077
 [[ "${R14_POSTGRES_IMAGE:-}" == 'postgres@sha256:1c59e2c3c818eaa0f0628f695b36e7c9e362d6b219b36a54a32df645cbd7e1af' ]] || { echo HOLD_POSTGRES_IMAGE_PIN; exit 2; }
 /bin/bash scripts/ci/bootstrap-source.sh
 [[ "$(go version | awk '{print $3}')" == go1.26.12 ]] || exit 2
-[[ "$(sha256sum go.sum|awk '{print $1}')" == 092c58bca6fe11238869064604a2e88ae692493c62ad3ef5b1f35261d79951e2 ]] || exit 2
+[[ "$(sha256sum go.mod|awk '{print $1}')" == 1a4ed29c35fbeda549d96bc4fd46af78186ed63ad004a5ce62bfed6fc873bf26 ]] || exit 2
+[[ "$(sha256sum go.sum|awk '{print $1}')" == 141fbf979cfd7d5f69b611721e6ff517c952f67ad3e6f5f909aedb9a2190252e ]] || exit 2
 [[ -z "$(git status --porcelain)" ]] || exit 2
 EVIDENCE="$(mktemp -d "${RUNNER_TEMP:?}/r14-evidence.XXXXXX")"
 git write-tree > "$EVIDENCE/candidate-tree.txt"
@@ -53,7 +54,8 @@ run module-download go mod download all
 run module-verify go mod verify
 go list -m -json all > "$EVIDENCE/module-graph.json"
 python3 -B scripts/r14/dependency_inventory.py --graph "$EVIDENCE/module-graph.json" --output "$EVIDENCE/dependency-inventory.json"
-[[ "$(sha256sum go.sum|awk '{print $1}')" == 092c58bca6fe11238869064604a2e88ae692493c62ad3ef5b1f35261d79951e2 ]] || exit 2
+[[ "$(sha256sum go.mod|awk '{print $1}')" == 1a4ed29c35fbeda549d96bc4fd46af78186ed63ad004a5ce62bfed6fc873bf26 ]] || exit 2
+[[ "$(sha256sum go.sum|awk '{print $1}')" == 141fbf979cfd7d5f69b611721e6ff517c952f67ad3e6f5f909aedb9a2190252e ]] || exit 2
 export GOPROXY=off
 gofmt -l internal/kernel > "$EVIDENCE/gofmt.log"
 [[ ! -s "$EVIDENCE/gofmt.log" ]] || exit 2

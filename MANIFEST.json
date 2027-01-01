@@ -1,7 +1,7 @@
 {
   "schema_version": "finserv-design-manifest/v1",
   "product": "FinServ Agent Gateway",
-  "baseline": "v0.1",
+  "baseline": "v0.2-r2b-candidate",
   "scope": "use-case-agnostic product design, contracts, secure coding, agentic security, delegated authority, parameter-aware authorization, bounded authority, sensitive-data governance, and release gates",
   "files": [
     {
@@ -21,8 +21,8 @@
     },
     {
       "path": "api/openapi.yaml",
-      "sha256": "079bc7bbd5b268484f8d3632c0586ced410741742c2df6bd498ed7e256407c35",
-      "bytes": 4865
+      "sha256": "1cdc1a1ee9ca6b61bbdd088938231d2529cb4abd64f4f1531a71fc6b43ef5c73",
+      "bytes": 25693
     },
     {
       "path": "config/example.env",
@@ -66,8 +66,8 @@
     },
     {
       "path": "docs/07-API-CONTRACT.md",
-      "sha256": "686c98658b462a31a69d04ca058efc83bc88906c6172c088eda5391ca484c383",
-      "bytes": 3308
+      "sha256": "7dda255dda4d8557661e706c01aa71f89fb928a988033c0fa60420c53d680cc5",
+      "bytes": 3732
     },
     {
       "path": "docs/08-STORAGE-AND-DATA-MODEL.md",
@@ -106,8 +106,8 @@
     },
     {
       "path": "docs/15-ERROR-AND-REASON-CODES.md",
-      "sha256": "b48f05880cebf0dbe404affc91f984fa3e32b22517a7e98102494819b2bc5f39",
-      "bytes": 2399
+      "sha256": "4fc35e5a0d880586b1efe89a690c7535a99d277734099edef213d75a2ba310da",
+      "bytes": 2584
     },
     {
       "path": "docs/16-REPOSITORY-AND-PROJECT-BOUNDARY.md",
@@ -185,6 +185,36 @@
       "bytes": 2029
     },
     {
+      "path": "docs/adr/0010-r2-trusted-identity-and-entitlement.md",
+      "sha256": "c7e83aa3799e6456f7594ba8b45987c8b2c1ff0ef426596402bc69561d1132a0",
+      "bytes": 4561
+    },
+    {
+      "path": "docs/adr/0011-r2-http-contract-and-resource-authorization.md",
+      "sha256": "f81b5de59a4f4cf3ab6b0795a587e95ba2e09f43f4da7554e32629bad872bae8",
+      "bytes": 7523
+    },
+    {
+      "path": "docs/adr/0012-r2-minimized-persistence-and-decision-replay.md",
+      "sha256": "5f82b084691570988bdc495e85ba5a83314e6b18beb16907785ab5601d56fb22",
+      "bytes": 7304
+    },
+    {
+      "path": "docs/adr/0013-r2-broker-verified-https-and-operations.md",
+      "sha256": "0315717b22a63738d32dcdb1bd58a73bf26e288cd5e8317eadfca2307fd9438d",
+      "bytes": 5003
+    },
+    {
+      "path": "docs/implementation/AIC-FCG-R2-B-ENTRY.md",
+      "sha256": "aba37bf42ac3d08fee3966b36e4910b86321b25bfb32e3bff32a6c33b6ad1fcf",
+      "bytes": 4559
+    },
+    {
+      "path": "docs/implementation/AIC-FCG-R2-B.md",
+      "sha256": "1ab769f42131d71ccbdf655d43e63650b23df5907f660c2733aa60bad70cfc89",
+      "bytes": 6505
+    },
+    {
       "path": "policies/examples/README.md",
       "sha256": "4b92f4a99740f6c0771d432e855549cd7b19cccad9d0cd87be2ebbb21d015249",
       "bytes": 223
@@ -203,6 +233,11 @@
       "path": "schemas/action-result.schema.json",
       "sha256": "ec898f3325ed907516730dea9069f7984360d5af17f02890c6152be9b4c47df7",
       "bytes": 949
+    },
+    {
+      "path": "schemas/approval-decision-result.schema.json",
+      "sha256": "3c8e60fbc44dfb4ad5c393e2184d284f32e661d9a200a74a2221953e338b0fb6",
+      "bytes": 672
     },
     {
       "path": "schemas/approval-decision.schema.json",
@@ -225,6 +260,16 @@
       "bytes": 2316
     },
     {
+      "path": "schemas/conformance-read.schema.json",
+      "sha256": "8c85b49b23670337b30efc4b83ae000a6ed9468b47bbf076b01e2168497f4f7d",
+      "bytes": 274
+    },
+    {
+      "path": "schemas/conformance-write.schema.json",
+      "sha256": "63b1eea657d8bbcd9ce3a373c0df93c1bce64235b48c6b8eefe3d3f3d56f3246",
+      "bytes": 305
+    },
+    {
       "path": "schemas/data-access-profile.schema.json",
       "sha256": "27686880ed9fdf7e12406331cb6cc6e56deb9cefdb093beae528b8789a78a445",
       "bytes": 2676
@@ -245,6 +290,11 @@
       "bytes": 7439
     },
     {
+      "path": "schemas/health-result.schema.json",
+      "sha256": "4af03de0539b417f04d944a9b80480bca21f37ae4c0cd640840c8133d31a2808",
+      "bytes": 248
+    },
+    {
       "path": "schemas/policy-decision.schema.json",
       "sha256": "3c140c79e8f0a81422d9261f0432e314f7d8a756baee6d9526e9863217ec014c",
       "bytes": 1127
@@ -256,8 +306,23 @@
     },
     {
       "path": "schemas/problem.schema.json",
-      "sha256": "e02a041d5eeec925b57a5e486e7272f1435718da477898c1649e4b933cf14ba7",
-      "bytes": 765
+      "sha256": "36e9eed1c40814df379342d70f263795a8b242c1db55cab117847acaabc3f170",
+      "bytes": 860
+    },
+    {
+      "path": "schemas/ready-result.schema.json",
+      "sha256": "a0ae171a3eca501b59be02b14a1e6fe08c1c86c687d9387f176fde61921b1876",
+      "bytes": 247
+    },
+    {
+      "path": "schemas/workflow-revoke-result.schema.json",
+      "sha256": "f4093c00a90ceed2fe2107a110f63b9b6fdecf391a53704b237d1735090a73ba",
+      "bytes": 632
+    },
+    {
+      "path": "schemas/workflow-start-result.schema.json",
+      "sha256": "1ce31ab9cf6bf0c7a484331fbdb0d10f328bbf9b74150e0429b92e45da00319b",
+      "bytes": 809
     },
     {
       "path": "schemas/workflow-start.schema.json",

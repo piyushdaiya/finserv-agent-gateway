@@ -17,7 +17,7 @@ type Contracts struct{ schemas map[string]Object }
 
 func LoadContracts(fsys fs.FS) (*Contracts, error) {
 	files, e := fs.Glob(fsys, "schemas/*.schema.json")
-	if e != nil || len(files) != 15 {
+	if e != nil || len(files) != 22 {
 		return nil, invalid
 	}
 	c := &Contracts{schemas: map[string]Object{}}

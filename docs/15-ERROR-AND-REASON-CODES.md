@@ -93,3 +93,12 @@ A workflow policy may add namespaced reason codes such as `PACK_<NAME>_*` but ca
 - approval-required action submission may return 202 with approval reference rather than an error;
 - downstream/core unavailable: 503;
 - unexpected internal failure: 500 while preserving stable code where classifiable.
+
+## R2-B proposed additions (synthetic candidate)
+
+- `ACTION_NOT_FOUND`
+- `RESOURCE_NOT_FOUND`
+- `INTERNAL_ERROR`
+- `SERVICE_UNAVAILABLE`
+- `METHOD_NOT_ALLOWED`
+- `RATE_LIMIT_EXCEEDED`

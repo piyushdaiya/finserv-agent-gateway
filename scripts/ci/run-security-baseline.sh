@@ -613,7 +613,7 @@ python3 - <<'PY'
 import json, pathlib, sys
 root=pathlib.Path(".").resolve()
 schemas=sorted((root/"schemas").glob("*.json"))
-if len(schemas) != 15:
+if len(schemas) != 22:
     print("JSON_SCHEMA_COUNT=%d" % len(schemas))
     raise SystemExit(7)
 for p in schemas:
@@ -621,7 +621,7 @@ for p in schemas:
     if obj.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
         print("BAD_SCHEMA_DIALECT="+str(p))
         raise SystemExit(7)
-print("JSON_SCHEMA_COUNT=15")
+print("JSON_SCHEMA_COUNT=22")
 print("JSON_SCHEMA_DIALECT=DRAFT_2020_12")
 PY
 RC=$?
