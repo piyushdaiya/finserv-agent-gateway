@@ -1,0 +1,22 @@
+# ADR 0010 — R2 Trusted Identity and Server-Owned Entitlement
+
+**Status: PROPOSED — not normative until accepted after human technical/security review.**  
+Baseline: merged R1 synthetic kernel (08de5cc0bcdfb6aaf54132387c581992a1bb4d37); exact reviewed candidate head 30fce4061ce6c59093ec3f9683a89357c3dd7899. Public scope: synthetic reference implementation only. This extends ADR 0008 and docs/03, 04, 07, 18, 20, 21 without weakening the existing authorization invariant.
+
+## Context
+
+The existing kernel accepts a trusted Identity{Tenant, Actor, Role}. It is not itself a credential verifier and has no tenant/principal/issuer entitlement registry or authenticated transport. The wire contract uses Bearer, intentionally not necessarily JWT. An issuer-role credential alone must not make arbitrary request-body authority_context trusted. Actor aliases cannot bypass requester/reviewer separation.
+
+## Decision for review
+
+- Compose one Go service with explicit verifier and authorization context. For synthetic conformance only use high-entropy random opaque Bearer credentials; temporary protected credential source and server-owned registry with canonical tenant, actor, principal and role, approved workflow/resource/authority scopes, entitlement version, expiry and revocation. Keyed token lookup digest, secret comparison constant-time where applicable, verifier key separate from evidence and idempotency keys. No raw token in DB, log, audit, traces, source, CI output or evidence. No real IdP, JWT or authentication claim supplied by caller, pack, policy, downstream, forwarded header or model. Future integration requires separate reviewed verifier ADR. Fail readiness on missing/invalid registry, key or ambiguous identity; reject unknown, malformed, revoked, expired, wrong service/audience and mismatched identities.
+- Authenticated context created only by trusted server middleware: tenant, actor, canonical principal, role, entitlement ID/version, credential generation, decision time and safe server trace. Role explicit single purpose. No fallback to another role or agent-chosen role. Before mapping to Identity verify principal, issuer entitlements, role and active stored lineage; do not manufacture issuer context to reuse internal methods.
+- Grant issuance: request tenant, principal, actor, type and authority_source must be validated against entitled canonical server registry; explicit allowlist of policy/action/resource/purpose/destination/data/numeric bounds and scope subset. Root delegation chain empty; only trusted fixture provisioning/delegation path may create child grants via stored parent and intersection, no public delegation endpoint or caller-asserted lineage. Delegated credential maps to exact stored actor/principal genealogy and active scope. Revoked, expired or absent parent fails.
+- Roles: caller submits and may read own explicitly authorized action status; grant_issuer starts and revokes scoped workflows; reviewer assigned to workflow and action may record approval/rejection and view approved status; admin explicitly scoped revoke/status/evidence permission, never automatically caller/reviewer/issuer. Export restricted to separately entitled reviewer/admin. Tenant-scoped object access, checked under transaction lock/consistent version; unknown and foreign objects return indistinguishable authorized-path 404. No global unscoped lookup. Recheck credential/entitlement, grant lineage, policy/state before dispatch and disclosure. Human separation by canonical requesting principal *and* actor; aliases and dual roles cannot satisfy own review. Revocation before intent blocks dispatch; in-flight outcome remains recorded, unauthorized data suppressed.
+- Synthetic-only loopback verified HTTPS ingress; no public deployment or real credentials. Strict duplicate header and JSON/size limits. No delegated end-user token passthrough to adapter.
+
+## Consequences/qualification
+
+New internal typed verifier/entitlement layer; existing deterministic kernel remains authority, no alternate evaluator. Unknown credentials/roles, spoofed tenant/actor/grant/delegation, stale or alias reviewer, cross-tenant ID, issuer overreach and revocation race must have direct negative tests and no adapter dispatch. SEC-020 stays OPEN until tested. All authorization cases requalify. No new real model, bank or identity provider integration.
+
+Review required: ownership/authority mapping, scope precedence, object access, revocation atomicity, credential source/rotation, tests and exact head. No author self-approval.
